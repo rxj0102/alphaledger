@@ -316,7 +316,7 @@ Caveats: 20 markets per cell, so rates carry sampling error (95% against 50% is 
 
 ### Real data: 49 US industry portfolios
 
-`examples/real_data_study.py` runs the same two agents on Kenneth French's 49 value-weighted industry portfolios, daily, from January 1990. The in-sample period is 1990 to May 2019; the hidden holdout is May 2019 to September 2026 (1,851 days). Same gateway rules: next-day execution, 5 bps costs, leak audit on, best in-sample trial opens the holdout once. HTML reports for both agents are in `case_study/`.
+`examples/real_data_study.py` runs the same two agents on Kenneth French's 49 value-weighted industry portfolios, daily, from January 1990. The in-sample period is 1990 to May 2019; the hidden holdout is May 2019 to September 2026 (1,851 days). Same gateway rules: next-day execution, 5 bps costs, leak audit on, best in-sample trial opens the holdout once. HTML reports for both agents are in `case_study/`. Ken French rebuilds the library every month and a rebuild can revise past daily returns, so a fresh download does not reproduce these numbers exactly (a rerun on 9 Dec 2026, with the window cut at the same end date, moved the pick's holdout Sharpe from 0.2849 to 0.2767 and PBO from 0.237 to 0.213; neither agent was certified either way). Each run now records the SHA-256 of the file it used in `case_study/real_data_source.json` and warns when a later run uses a different file.
 
 | | Pre-registered (6 trials) | Blind (100 trials) |
 |---|---|---|
