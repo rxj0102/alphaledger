@@ -42,6 +42,7 @@ from alphaledger.stats import evaluate  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data_cache" / "49_Industry_Portfolios_daily_CSV.zip"
 OUT = ROOT / "case_study"
+SOURCE = OUT / "real_data_source.json"
 
 
 def load() -> pd.DataFrame:
@@ -109,10 +110,28 @@ def run(agent: str, returns: pd.DataFrame, seed: int = 2026) -> dict:
     }
 
 
+def check_source() -> dict:
+    """Ken French rebuilds the library every month, and a rebuild can revise past returns as well
+    as add new ones, so a fresh download need not reproduce the recorded study. Record the hash of
+    the exact file used, and warn when a rerun uses a different one."""
+    import hashlib
+
+    digest = hashlib.sha256(CACHE.read_bytes()).hexdigest()
+    if SOURCE.exists():
+        recorded = json.loads(SOURCE.read_text())["sha256"]
+        if recorded != digest:
+            print(f"WARNING: data file differs from the one recorded in {SOURCE.name} "
+                  f"({digest[:12]} vs {recorded[:12]}); results will not match the README")
+    return {"file": CACHE.name, "sha256": digest}
+
+
 def main() -> None:
     data = load().loc["1990-01-01":]
+    source = check_source()
     results = [run(agent, data) for agent in ("preregistered", "blind")]
     (OUT / "real_data_study.json").write_text(json.dumps(results, indent=2))
+    source["last_date"] = str(data.index[-1].date())
+    SOURCE.write_text(json.dumps(source, indent=2))
     print(json.dumps(results, indent=2))
 
 
