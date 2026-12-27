@@ -408,7 +408,7 @@ The statistical methods follow Bailey and Lopez de Prado (2012, 2014), Bailey, B
 - The language model's own memory of market history is a leak no data-level check can see (see Li et al. above). Synthetic or anonymized data avoids it.
 - A discrete choice made with hindsight can pass the leak audit when the edge is strong (see Week 4); only the trial count catches it.
 - The effective number of trials is an estimate: the cluster threshold (0.5) is a choice, and both estimators are built from noisy sample correlations. The three DSR versions bracket the answer rather than settle it.
-- The GitHub Actions workflow has not run yet because the repository is not on GitHub. Its steps (`pip install -e .[dev]`, `pytest -q`) were reproduced locally on every version in its matrix: Python 3.10 (pandas 2.3), 3.11 and 3.12 (pandas 3.1), and 3.13 (pandas 3.0 and 2.2).
+- The live data checks are off in CI, so GitHub Actions runs the offline suite only. Its steps (`pip install -e .[dev]`, `pytest -q`) were also reproduced locally on every version in its matrix: Python 3.10 (pandas 2.3), 3.11 and 3.12 (pandas 3.1), and 3.13 (pandas 3.0 and 2.2).
 
 ## License
 
