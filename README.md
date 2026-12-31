@@ -1,8 +1,16 @@
 # alphaledger
 
+[![tests](https://github.com/rxj0102/alphaledger/actions/workflows/tests.yml/badge.svg)](https://github.com/rxj0102/alphaledger/actions/workflows/tests.yml)
+
 A research integrity layer for AI-generated alpha.
 
 AI agents can propose and backtest hundreds of trading signals in an afternoon. The best of those backtests will look great by luck alone. alphaledger sits between the agent and the data, logs every hypothesis it tries (including the failures), and reports performance adjusted for how many things were tested, along with checks for look-ahead and data leakage.
+
+## Result
+
+**Controlled study** (20 synthetic markets with a real edge and 20 of pure noise, both agents on identical markets). An agent that tried 100 random signals got its best pick certified on 50% of the markets that had a real edge; an agent that tested 6 hypotheses written down in advance got it certified on 95%. Neither was certified on any of the 20 noise markets. Blind search does not only risk false discoveries; it spends the statistical power needed to confirm true ones. The 6 pre-registered hypotheses were the obvious literature priors and happen to match the planted edge, so this is the case where priors are right.
+
+On real data (49 US industry portfolios, 1990 to 2026), neither agent's pick could be certified. The pre-registered pick, 12-1 industry momentum, had an in-sample Sharpe of 0.42 and 0.28 on the hidden 2019 to 2026 holdout. The blind agent's pick looked better in sample (0.46) and lost money on the holdout (-0.13). One real history is one sample, so this is an illustration, not evidence.
 
 ## Quickstart
 
@@ -16,10 +24,6 @@ alphaledger-mcp --ledger research.db --synthetic  # point Claude or any MCP clie
 alphaledger-report research.db -o report.html     # one-file report of any ledger
 alphaledger-dashboard research.db                 # Streamlit dashboard
 ```
-
-Headline (controlled study, 20 synthetic markets with a real edge and 20 of pure noise, both agents on identical markets): an agent that tried 100 random signals got its best pick certified on 50% of the markets that had a real edge; an agent that tested 6 hypotheses written down in advance got it certified on 95%. Neither was certified on any of the 20 noise markets. Blind search does not only risk false discoveries; it spends the statistical power needed to confirm true ones. The 6 pre-registered hypotheses were the obvious literature priors and happen to match the planted edge, so this is the case where priors are right.
-
-On real data (49 US industry portfolios, 1990 to 2026), neither agent's pick could be certified. The pre-registered pick, 12-1 industry momentum, had an in-sample Sharpe of 0.42 and 0.28 on the hidden 2019 to 2026 holdout. The blind agent's pick looked better in sample (0.46) and lost money on the holdout (-0.13). One real history is one sample, so this is an illustration, not evidence.
 
 **Every number in this README comes from code.** `tests/test_readme_numbers.py` recomputes the tables from the fast demos, and checks the tables from the long studies against the results those studies record in `case_study/*.json`, so CI fails if the page and the results disagree. The check caught one wrong number when it was added: a holdout Sharpe of 0.2849 that the README, rounding an already-rounded value, had given as 0.29.
 
